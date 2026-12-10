@@ -1,15 +1,21 @@
 const express = require('express');
+const path = require('node:path');
 const app = express();
 
 app.use(express.json());
-app.use(express.static(__dirname));
+// Serve only public assets, never server code or local configuration.
+app.get(['/', '/index.html'], (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
+app.use('/images', express.static(path.join(__dirname, 'images')));
+app.get(['/favicon.ico', '/favicon-16x16.png', '/favicon-32x32.png',
+  '/favicon-180x180.png', '/favicon-192x192.png', '/favicon-512x512.png'],
+  (req, res) => res.sendFile(path.join(__dirname, req.path)));
 
 app.post('/api/contact', async (req, res) => {
   try {
     // Dynamically import the Vercel serverless function (which uses ESM)
     const contactModule = await import('./api/contact.js');
     const handler = contactModule.default;
-    
+
     // Mock the Vercel response object
     const vercelRes = {
       status: (code) => {
@@ -21,7 +27,7 @@ app.post('/api/contact', async (req, res) => {
         return vercelRes;
       }
     };
-    
+
     await handler(req, vercelRes);
   } catch (err) {
     console.error('API Error:', err);
@@ -30,9 +36,11 @@ app.post('/api/contact', async (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
+if (require.main === module) app.listen(PORT, '127.0.0.1', () => {
   console.log('==================================================');
-  console.log(`STARK_SYS DEV SERVER STARTED`);
+  console.log(`DEVDOCK DEV SERVER STARTED`);
   console.log(`Access Portal: http://localhost:${PORT}`);
   console.log('==================================================');
 });
+
+module.exports = app;
