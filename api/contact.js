@@ -51,79 +51,92 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const BOT_TOKEN = '8681756478:AAHBM6s3qUcW141FDp_TnC-itCOn1doSvz8';
-  const CHAT_ID   = '6304223359';
-
   try {
-    const {
-      name, email, phone, college,
-      branch, year, title, description,
-      projectType, plan, contactTime,
-      honeypot
-    } = req.body;
+    const body = req.body;
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return res.status(400).json({ error: 'Invalid request.' });
+    }
 
-    // Honeypot check — silent fake success for bots
-    if (honeypot && honeypot.trim() !== '') {
+    // Silently accept bot submissions without sending an email.
+    if (body.honeypot) {
       return res.status(200).json({ success: true });
     }
 
-    // Required fields
+    const fields = ['name', 'email', 'phone', 'college', 'branch', 'year',
+      'title', 'description', 'projectType', 'plan', 'contactTime'];
+    const values = {};
+    for (const field of fields) {
+      const value = body[field] ?? '';
+      const maxLength = field === 'description' ? 10000 : 500;
+      if (typeof value !== 'string' || value.length > maxLength) {
+        return res.status(400).json({ error: 'Invalid or overly long form field.' });
+      }
+      values[field] = value.trim();
+    }
+
+    const { name, email, phone, college, branch, year, title, description,
+      projectType, plan, contactTime } = values;
     if (!name || !email || !phone || !title) {
       return res.status(400).json({ error: 'Missing required fields.' });
     }
-
-    // Validations
-    if (!isValidName(name))  return res.status(400).json({ error: 'Invalid name provided.' });
+    if (!isValidName(name)) return res.status(400).json({ error: 'Invalid name provided.' });
     if (!isValidEmail(email)) return res.status(400).json({ error: 'Invalid or disposable email address.' });
     if (!isValidPhone(phone)) return res.status(400).json({ error: 'Invalid phone number.' });
-    if (title.length < 5)    return res.status(400).json({ error: 'Project title too short.' });
+    if (title.length < 5) return res.status(400).json({ error: 'Project title too short.' });
 
-    // Build message
-    const message = `
-🔔 *New Project Request — TheDevDock*
-
-👤 *Name:* ${name}
-📧 *Email:* ${email}
-📱 *Phone:* ${phone}
-🏫 *College:* ${college || 'Not provided'}
-
-🎓 *Branch:* ${branch || 'Not provided'}
-📅 *Year:* ${year || 'Not provided'}
-
-📌 *Project Title:* ${title}
-🛠 *Type:* ${projectType || 'Not specified'}
-💰 *Plan:* ${plan || 'Not decided'}
-🕐 *Best Time to Call:* ${contactTime || 'Not specified'}
-
-📝 *Description:*
-${description || 'No description provided'}
-    `.trim();
-
-    // Send to Telegram
-    const telegramRes = await fetch(
-      `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          chat_id: CHAT_ID,
-          text: message,
-          parse_mode: 'Markdown'
-        })
-      }
-    );
-
-    const telegramData = await telegramRes.json();
-
-    if (!telegramData.ok) {
-      console.error('Telegram error:', telegramData);
-      return res.status(500).json({ error: 'Failed to send notification.' });
+    const apiKey = process.env.RESEND_API_KEY?.trim();
+    const from = process.env.RESEND_FROM_EMAIL?.trim();
+    const to = process.env.CONTACT_TO_EMAIL?.trim();
+    if (!apiKey || !from || !to) {
+      console.error('Contact email configuration is incomplete.');
+      return res.status(503).json({ error: 'We cannot accept requests right now. Please try again later.' });
     }
 
-    return res.status(200).json({ success: true });
+    // Plain text keeps all customer input literal, including HTML-like text.
+    const text = `New Project Request — DevDock
 
-  } catch (err) {
-    console.error('Server error:', err);
-    return res.status(500).json({ error: 'Internal server error.' });
+Name: ${name}
+Email: ${email}
+Phone: ${phone}
+College / University: ${college || 'Not provided'}
+Branch: ${branch || 'Not provided'}
+Academic year: ${year || 'Not provided'}
+
+Project title: ${title}
+Project type: ${projectType || 'Not specified'}
+Preferred plan: ${plan || 'Not decided'}
+Preferred contact time: ${contactTime || 'Not specified'}
+
+Project description:
+${description || 'No description provided'}`;
+
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        from,
+        to: [to],
+        reply_to: email.toLowerCase(),
+        subject: `New DevDock enquiry: ${title.replace(/[\r\n]+/g, ' ').slice(0, 150)}`,
+        text
+      }),
+      signal: AbortSignal.timeout(10000)
+    });
+
+    if (!response.ok) {
+      console.error('Resend rejected the enquiry email; status:', response.status);
+      return res.status(502).json({ error: 'Your request could not be sent. Please try again.' });
+    }
+    const result = await response.json();
+    if (!result.id) {
+      return res.status(502).json({ error: 'Your request could not be sent. Please try again.' });
+    }
+    return res.status(200).json({ success: true });
+  } catch {
+    console.error('Contact email delivery failed.');
+    return res.status(502).json({ error: 'Your request could not be sent. Please try again.' });
   }
 }

@@ -1838,7 +1838,7 @@
           <li><a href="#pricing">Pricing</a></li>
           <li><a href="#process">Process</a></li>
           <li><a href="#standards">Standards</a></li>
-          <li><a href="#booking" class="btn btn-primary nav-cta-btn">Initialize Project</a></li>
+          <li><a href="#booking" class="btn btn-primary nav-cta-btn">Build My Project</a></li>
         </ul>
         <button class="mobile-menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
           <i data-lucide="menu" class="menu-icon"></i>
@@ -1856,7 +1856,7 @@
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="#process">Process</a></li>
       <li><a href="#standards">Standards</a></li>
-      <li><a href="#booking" class="btn btn-primary nav-cta-btn">Initialize Project</a></li>
+      <li><a href="#booking" class="btn btn-primary nav-cta-btn">Build My Project</a></li>
     </ul>
   </div>
 
@@ -2340,7 +2340,7 @@
           <div class="form-grid">
             <div class="form-group">
               <label for="f-name">Full Name</label>
-              <input type="text" id="f-name" placeholder="Tony Stark" required/>
+              <input type="text" id="f-name" placeholder="Rahul Sharma" required/>
             </div>
             
             <div class="form-group">
@@ -2350,12 +2350,12 @@
             
             <div class="form-group">
               <label for="f-email">Email Address</label>
-              <input type="email" id="f-email" placeholder="tony@starkindustries.com" required/>
+              <input type="email" id="f-email" placeholder="rahul@example.com" required/>
             </div>
             
             <div class="form-group">
               <label for="f-college">College / University</label>
-              <input type="text" id="f-college" placeholder="e.g. MIT"/>
+              <input type="text" id="f-college" placeholder="e.g. IIT Bombay"/>
             </div>
             
             <div class="form-group">
@@ -2385,7 +2385,7 @@
             
             <div class="form-group form-full">
               <label for="f-title">Project Title</label>
-              <input type="text" id="f-title" placeholder="e.g. Mark LXXXV Arc Reactor Core Thermal Control Visualizer" required/>
+              <input type="text" id="f-title" placeholder="e.g. Student Attendance Management System" required/>
             </div>
             
             <div class="form-group form-full">
@@ -2443,7 +2443,7 @@
             <input type="text" id="honeypot" name="website" tabindex="-1" autocomplete="off" placeholder="Leave this empty"/>
           </div>
           
-          <button class="form-submit" onclick="submitForm()">Request Transmission</button>
+          <button class="form-submit" onclick="submitForm()">Submit Request</button>
         </div>
         
         <div class="success-msg" id="success-msg">
@@ -2451,8 +2451,8 @@
             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
             <polyline points="22 4 12 14.01 9 11.01"></polyline>
           </svg>
-          <h3>Transmission Successful</h3>
-          <p>Telemetry data logged. We'll establish communications on Telegram or phone within 24 hours.</p>
+          <h3>Request Submitted</h3>
+          <p>Thanks for sharing your project! We'll contact you by email or phone within 24 hours.</p>
         </div>
       </div>
     </div>
@@ -2483,7 +2483,7 @@
             <li><a href="#pricing">Pricing</a></li>
             <li><a href="#process">Process</a></li>
             <li><a href="#standards">Standards</a></li>
-            <li><a href="#booking">Initialize Project</a></li>
+            <li><a href="#booking">Build My Project</a></li>
           </ul>
         </div>
       </div>
@@ -2684,6 +2684,8 @@
     }
 
     async function submitForm() {
+      const btn = document.querySelector('.form-submit');
+      if (btn.disabled) return;
       const name    = document.getElementById('f-name').value.trim();
       const phone   = document.getElementById('f-phone').value.trim();
       const email   = document.getElementById('f-email').value.trim();
@@ -2716,6 +2718,7 @@
       }
 
       const payload = {
+        honeypot,
         name,
         email,
         phone,
@@ -2729,8 +2732,7 @@
         contactTime: document.getElementById('f-time').value,
       };
 
-      const btn = document.querySelector('.form-submit');
-      btn.textContent = 'Transmitting...';
+      btn.textContent = 'Sending...';
       btn.disabled = true;
       btn.style.opacity = '0.7';
 
@@ -2748,15 +2750,15 @@
           document.getElementById('success-msg').style.display = 'block';
           gsap.fromTo('#success-msg', { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(1.5)' });
         } else {
-          alert('Something went wrong. Please try again or contact us directly on Telegram @devdockk');
-          btn.textContent = 'Request Transmission';
+          alert(data.error || 'Your request could not be sent. Please try again.');
+          btn.textContent = 'Submit Request';
           btn.disabled = false;
           btn.style.opacity = '1';
         }
 
       } catch (err) {
         alert('Network error. Please check your connection and try again.');
-        btn.textContent = 'Request Transmission';
+        btn.textContent = 'Submit Request';
         btn.disabled = false;
         btn.style.opacity = '1';
       }
