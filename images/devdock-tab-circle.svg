@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-labelledby="title desc">
+  <title id="title">DevDock</title>
+  <desc id="desc">A centred white code symbol on a blue circle, designed for browser tabs.</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <circle cx="600" cy="600" r="600" fill="url(#blue)"/>
+  <g fill="none" stroke="#fff" stroke-width="72" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 460 390 L 250 600 L 460 810"/>
+    <path d="M 740 390 L 950 600 L 740 810"/>
+    <path d="M 650 390 L 550 810" stroke-width="64"/>
+  </g>
+</svg>
