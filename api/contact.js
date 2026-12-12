@@ -63,11 +63,11 @@ export default async function handler(req, res) {
     }
 
     const fields = ['name', 'email', 'phone', 'college', 'branch', 'year',
-      'title', 'description', 'projectType', 'plan', 'contactTime'];
+      'title', 'description', 'projectType', 'plan', 'contactTime', 'brief', 'deadline'];
     const values = {};
     for (const field of fields) {
       const value = body[field] ?? '';
-      const maxLength = field === 'description' ? 10000 : 500;
+      const maxLength = ['description', 'brief'].includes(field) ? 10000 : 500;
       if (typeof value !== 'string' || value.length > maxLength) {
         return res.status(400).json({ error: 'Invalid or overly long form field.' });
       }
@@ -75,14 +75,15 @@ export default async function handler(req, res) {
     }
 
     const { name, email, phone, college, branch, year, title, description,
-      projectType, plan, contactTime } = values;
-    if (!name || !email || !phone || !title) {
+      projectType, plan, contactTime, brief, deadline } = values;
+    if (!name || (!email && !phone) || (!title && !brief)) {
       return res.status(400).json({ error: 'Missing required fields.' });
     }
     if (!isValidName(name)) return res.status(400).json({ error: 'Invalid name provided.' });
-    if (!isValidEmail(email)) return res.status(400).json({ error: 'Invalid or disposable email address.' });
-    if (!isValidPhone(phone)) return res.status(400).json({ error: 'Invalid phone number.' });
-    if (title.length < 5) return res.status(400).json({ error: 'Project title too short.' });
+    if (email && !isValidEmail(email)) return res.status(400).json({ error: 'Invalid or disposable email address.' });
+    if (phone && !isValidPhone(phone)) return res.status(400).json({ error: 'Invalid phone number.' });
+    if (brief && brief.length < 5) return res.status(400).json({ error: 'Please add a few words about your project.' });
+    if (title && title.length < 5) return res.status(400).json({ error: 'Project title too short.' });
 
     const apiKey = process.env.RESEND_API_KEY?.trim();
     const from = process.env.RESEND_FROM_EMAIL?.trim();
@@ -96,9 +97,9 @@ export default async function handler(req, res) {
     const text = `New Project Request — DevDock
 
 Name: ${name}
-Email: ${email}
-Phone: ${phone}
-College / University: ${college || 'Not provided'}
+Email: ${email || 'Not provided'}
+Phone: ${phone || 'Not provided'}
+${brief ? `Project brief: ${brief}\nTarget deadline: ${deadline || 'Not decided'}\nPreferred plan: ${plan || 'Not decided'}` : `College / University: ${college || 'Not provided'}
 Branch: ${branch || 'Not provided'}
 Academic year: ${year || 'Not provided'}
 
@@ -108,7 +109,7 @@ Preferred plan: ${plan || 'Not decided'}
 Preferred contact time: ${contactTime || 'Not specified'}
 
 Project description:
-${description || 'No description provided'}`;
+${description || 'No description provided'}`}`;
 
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -119,8 +120,8 @@ ${description || 'No description provided'}`;
       body: JSON.stringify({
         from,
         to: [to],
-        reply_to: email.toLowerCase(),
-        subject: `New DevDock enquiry: ${title.replace(/[\r\n]+/g, ' ').slice(0, 150)}`,
+        ...(email && { reply_to: email.toLowerCase() }),
+        subject: `New DevDock enquiry: ${(title || brief).replace(/[\r\n]+/g, ' ').slice(0, 150)}`,
         text
       }),
       signal: AbortSignal.timeout(10000)

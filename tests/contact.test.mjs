@@ -125,3 +125,18 @@ test('malformed provider responses never report success', async t => {
     assert.equal((await submit()).code, 502);
   }
 });
+
+test('short enquiry supports either contact method and includes the deadline', async t => {
+  const provider = setup(t);
+  const brief = { name: enquiry.name, brief: 'A campus dashboard', deadline: '2027-03-15' };
+  assert.equal((await submit(brief)).code, 400);
+  for (const contact of [{ phone: enquiry.phone }, { email: enquiry.email }]) {
+    assert.equal((await submit({ ...brief, ...contact })).code, 200);
+    const options = provider.mock.calls.at(-1).arguments[1];
+    const message = JSON.parse(options.body);
+    assert.equal(message.reply_to, contact.email);
+    assert.ok(message.text.includes(brief.deadline));
+    assert.ok(message.text.includes(brief.brief));
+    assert.ok(message.text.includes(contact.phone || contact.email));
+  }
+});

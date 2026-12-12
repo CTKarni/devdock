@@ -5,6 +5,8 @@ const app = express();
 app.use(express.json());
 // Serve only public assets, never server code or local configuration.
 app.get(['/', '/index.html'], (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
+app.get(['/smart-grid.html', '/privacy.html', '/terms.html', '/studio.css'],
+  (req, res) => res.sendFile(path.join(__dirname, req.path)));
 app.use('/images', express.static(path.join(__dirname, 'images')));
 app.get(['/favicon.ico', '/favicon-16x16.png', '/favicon-32x32.png',
   '/favicon-180x180.png', '/favicon-192x192.png', '/favicon-512x512.png'],

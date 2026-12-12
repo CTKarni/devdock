@@ -9,7 +9,7 @@
   <!-- Dedicated sharing image: keep link previews independent of favicons. -->
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="DevDock"/>
-  <meta property="og:title" content="DevDock — Build My Project"/>
+  <meta property="og:title" content="DevDock — Discuss my project"/>
   <meta property="og:description" content="Student projects, web apps, mobile apps, and research papers. Share your idea and let's build it."/>
   <meta property="og:url" content="https://www.devdock.store/"/>
   <meta property="og:image" content="https://www.devdock.store/images/devdock-logo.png"/>
@@ -18,7 +18,7 @@
   <meta property="og:image:height" content="1200"/>
   <meta property="og:image:alt" content="DevDock's centred white code symbol on a blue circle"/>
   <meta name="twitter:card" content="summary"/>
-  <meta name="twitter:title" content="DevDock — Build My Project"/>
+  <meta name="twitter:title" content="DevDock — Discuss my project"/>
   <meta name="twitter:description" content="Your development partner for student projects, web apps, mobile apps, and research papers."/>
   <meta name="twitter:image" content="https://www.devdock.store/images/devdock-logo.png"/>
   <meta name="twitter:image:alt" content="DevDock's centred white code symbol on a blue circle"/>
@@ -260,7 +260,7 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(clamp(320px, 45%, 100%), 1fr));
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: clamp(32px, 5vw, 64px);
       align-items: center;
       text-align: left;
@@ -338,6 +338,7 @@
 
     .connection-path {
       fill: none;
+      vector-effect: non-scaling-stroke;
       stroke: #cbd5e1;
       stroke-width: 1.5;
       stroke-dasharray: 6 4;
@@ -412,12 +413,11 @@
       border-radius: 9999px;
       box-shadow: 0 8px 25px rgba(0,0,0,0.05);
       z-index: 5;
-      transform: translate(-50%, -50%);
+      transform: translateY(-50%);
       transition: var(--transition-smooth);
     }
 
     .graph-node:hover {
-      transform: translate(-50%, -55%) scale(1.05);
       border-color: var(--accent);
       box-shadow: 0 15px 30px rgba(37, 99, 235, 0.12);
     }
@@ -449,24 +449,21 @@
       white-space: nowrap;
     }
 
+    @media (max-width: 1000px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr); }
+      .node-graph-container { height: auto; aspect-ratio: 480 / 360; }
+    }
+    @media (max-width: 460px) {
+      .graph-node { padding: 6px 9px; gap: 5px; }
+      .node-label { font-size: 12px; }
+      .node-icon-box { width: 24px; height: 24px; }
+    }
     /* Satellite Node Positions */
-    .node-web-apps { top: 80px; left: 60px; }
-    .node-mobile-apps { top: 80px; left: 420px; }
-    .node-research-papers { top: 360px; left: 60px; }
-    .node-viva-prep { top: 360px; left: 420px; }
+    .node-web-apps { top: 22%; left: 0; }
+    .node-mobile-apps { top: 22%; right: 0; }
+    .node-research-papers { top: 78%; left: 0; }
+    .node-viva-prep { top: 78%; right: 0; }
 
-    /* Float Animations */
-    .graph-node {
-      animation: floatNode 6s ease-in-out infinite;
-    }
-    .graph-node:nth-child(even) {
-      animation-duration: 8s;
-      animation-delay: -2s;
-    }
-    @keyframes floatNode {
-      0%, 100% { transform: translate(-50%, -50%); }
-      50% { transform: translate(-50%, -58%); }
-    }
     @keyframes floatMascot {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-10px); }
@@ -1804,6 +1801,9 @@
       padding: 14px 28px;
       font-size: 15px;
     }
+    .reply-note { margin: 18px 0 12px; font-size: 14px; }
+    .reply-note a, .footer-info a { text-decoration: underline; }
+    #form-error { color: #a32323; }
   </style>
 </head>
 <body>
@@ -1822,7 +1822,7 @@
           <li><a href="#pricing">Pricing</a></li>
           <li><a href="#process">Process</a></li>
           <li><a href="#standards">Standards</a></li>
-          <li><a href="#booking" class="btn btn-primary nav-cta-btn">Build My Project</a></li>
+          <li><a href="#booking" class="btn btn-primary nav-cta-btn">Discuss my project</a></li>
         </ul>
         <button class="mobile-menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
           <i data-lucide="menu" class="menu-icon"></i>
@@ -1840,7 +1840,7 @@
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="#process">Process</a></li>
       <li><a href="#standards">Standards</a></li>
-      <li><a href="#booking" class="btn btn-primary nav-cta-btn">Build My Project</a></li>
+      <li><a href="#booking" class="btn btn-primary nav-cta-btn">Discuss my project</a></li>
     </ul>
   </div>
 
@@ -1851,13 +1851,13 @@
         <div class="hero-content">
           <span class="hero-tag">
             <i data-lucide="terminal" style="width: 14px; height: 14px;"></i>
-            The Engineering Partnership
+            Student project development
           </span>
-          <h1 class="hero-title">We Build Your Technical Projects. <span>Fast, Clean, Within Budget.</span></h1>
-          <p class="hero-subtitle">Stuck on your final year project? Need a freelance app built? DevDock is your developer partner for web apps, mobile apps, and research papers.</p>
+          <h1 class="hero-title">Build a final-year project <span>you can explain.</span></h1>
+          <p class="hero-subtitle">Develop your web or mobile app, document the decisions behind it, and prepare for your viva. Project plans start at ₹4,499.</p>
           <div class="hero-actions">
             <a href="#booking" class="btn btn-primary">
-              Start Your Project
+              Discuss my project
               <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
             </a>
             <a href="#pricing" class="btn btn-outline">Explore Pricing</a>
@@ -1866,12 +1866,12 @@
         
         <!-- Interactive Node Graph Widget (Voltage / GitHub-inspired) -->
         <div class="node-graph-container">
-          <svg class="connection-svg" viewBox="0 0 480 440">
+          <svg class="connection-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             <!-- Curved connection lines using quadratic bezier curves -->
-            <path class="connection-path" d="M 240 220 Q 120 200 60 80" />
-            <path class="connection-path" d="M 240 220 Q 360 200 420 80" />
-            <path class="connection-path" d="M 240 220 Q 120 240 60 360" />
-            <path class="connection-path" d="M 240 220 Q 360 240 420 360" />
+            <path class="connection-path" d="M 50 50 Q 28 46 15 22" />
+            <path class="connection-path" d="M 50 50 Q 72 46 85 22" />
+            <path class="connection-path" d="M 50 50 Q 28 54 15 78" />
+            <path class="connection-path" d="M 50 50 Q 72 54 85 78" />
           </svg>
           
           <!-- Central Hub -->
@@ -1990,7 +1990,7 @@
                 <div class="paper-line short"></div>
               </div>
             </div>
-            <span class="paper-stamp">Accepted</span>
+            <span class="paper-stamp">Manuscript</span>
           </div>
           <h4 class="deliverable-title">Research & Conference Papers</h4>
           <p class="deliverable-desc">Double-column publications meticulously formatted to IEEE, Springer, or ACM structures with clear abstracts and clean syntax.</p>
@@ -2005,7 +2005,7 @@
       <div class="projects-header-wrap">
         <div class="section-header">
           <h2>Featured Projects</h2>
-          <p>A curated selection of custom applications, research papers, and technical solutions shipped by DevDock.</p>
+          <p>Explore examples of the applications, research and documentation you can discuss with DevDock.</p>
         </div>
         <div class="carousel-controls">
           <button class="carousel-btn prev-btn" aria-label="Previous slide">
@@ -2030,8 +2030,8 @@
                   <span class="project-tag">Web Application</span>
                   <h4 class="project-title">Smart Grid Forecasting Portal</h4>
                   <p class="project-desc">A responsive dashboard visualizer simulating real-time power grid loads and using database metrics for predictive analytics.</p>
-                  <a href="#booking" class="project-link">
-                    Request Info
+                  <a href="/smart-grid.html" class="project-link">
+                    View sample project
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 2px;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                   </a>
                 </div>
@@ -2049,7 +2049,7 @@
                   <h4 class="project-title">Telemedicine Patient Client</h4>
                   <p class="project-desc">A cross-platform Flutter application featuring user authentication, real-time appointments logging, and secure notification payloads.</p>
                   <a href="#booking" class="project-link">
-                    Request Info
+                    Discuss my project
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 2px;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                   </a>
                 </div>
@@ -2067,7 +2067,7 @@
                   <h4 class="project-title">Sharded Blockchain Consensus</h4>
                   <p class="project-desc">An IEEE formatted publication outlining Byzantine fault tolerance consensus algorithms, sequence matrices, and comparative load analyses.</p>
                   <a href="#booking" class="project-link">
-                    Request Info
+                    Discuss my project
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 2px;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                   </a>
                 </div>
@@ -2085,7 +2085,7 @@
                   <h4 class="project-title">Viva Defense & SRS Blueprint</h4>
                   <p class="project-desc">A complete viva preparation package featuring UML sequence flows, SRS documentation logs, and a slide-deck presentation skeleton.</p>
                   <a href="#booking" class="project-link">
-                    Request Info
+                    Discuss my project
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 2px;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                   </a>
                 </div>
@@ -2102,16 +2102,11 @@
     <div class="container">
       <div class="showcase-grid">
         <div class="showcase-left">
-          <h3>Engineering Excellence, Tailored to Your Success.</h3>
-          <p>We combine commercial-grade development practices with deep academic understanding. We don't just write code; we ensure your project is solid, explainable, and ready to stand up to any panel scrutiny or client reviews.</p>
+          <h3>Know what comes with your project.</h3>
+          <p>Review the scope before work begins. Your plan sets out which code, documents and support you receive at handover.</p>
           <div class="stats-row">
             <div class="stat-box">
-              <h4>50+</h4>
-              <p>Projects Shipped</p>
-            </div>
-            <div class="stat-box">
-              <h4>100%</h4>
-              <p>Pass Rate</p>
+              <h4>₹4,499</h4><p>Starter project</p>
             </div>
             <div class="stat-box">
               <h4>24hr</h4>
@@ -2128,7 +2123,7 @@
               </div>
               <div class="benefit-content">
                 <h4>Viva-Ready Briefing Guides</h4>
-                <p>We provide comprehensive setup instructions and expected panel questions so you pass evaluations with absolute confidence.</p>
+                <p>Practise explaining the design with setup instructions and questions about your project.</p>
               </div>
             </li>
             <li class="benefit-item">
@@ -2146,7 +2141,7 @@
               </div>
               <div class="benefit-content">
                 <h4>On-Time Delivery</h4>
-                <p>Guaranteed project delivery timelines matching your specific college submission milestones or business schedules.</p>
+                <p>Discuss your submission date and agree on milestones before development begins.</p>
               </div>
             </li>
           </ul>
@@ -2159,8 +2154,8 @@
   <section id="pricing">
     <div class="container">
       <div class="section-header text-center">
-        <h2>Choose a contract that fits your requirements.</h2>
-        <p>Transparent pricing structures. No hidden fees or last-minute charges.</p>
+        <h2>Choose your project plan.</h2>
+        <p>Compare the prototype, report and viva materials included at each price.</p>
       </div>
 
       <div class="pricing-grid">
@@ -2169,9 +2164,9 @@
           <div class="card-icon-wrap purple">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
           </div>
-          <h3 class="card-title">Starter Contract</h3>
+          <h3 class="card-title">Starter</h3>
           <div class="card-price">₹4,499 <span>/ project</span></div>
-          <p class="card-desc">For students looking to build a clean, working core prototype with basic logic.</p>
+          <p class="card-desc">A working prototype on one platform, with source code and hosting.</p>
           <ul class="card-features">
             <li><i data-lucide="check"></i> Web or Mobile app (1 platform)</li>
             <li><i data-lucide="check"></i> CRUD Database integrations</li>
@@ -2180,7 +2175,7 @@
             <li><i data-lucide="check"></i> Source Code delivery</li>
             <li><i data-lucide="check"></i> Email support</li>
           </ul>
-          <a href="#booking" class="btn btn-outline card-btn" onclick="selectPlan('Starter — ₹4,499')">Initiate Starter</a>
+          <a href="#booking" class="btn btn-outline card-btn" onclick="selectPlan('Starter — ₹4,499')">Choose Starter</a>
         </div>
 
         <!-- Builder Card (Featured) -->
@@ -2188,9 +2183,9 @@
           <div class="card-icon-wrap orange">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
           </div>
-          <h3 class="card-title">Builder Contract</h3>
+          <h3 class="card-title">Builder</h3>
           <div class="card-price">₹5,499 <span>/ project</span></div>
-          <p class="card-desc">A complete viva-ready submission package with detailed reports and docs.</p>
+          <p class="card-desc">Adds a project report, custom API integration and two revision rounds.</p>
           <ul class="card-features">
             <li><i data-lucide="check"></i> Fully polished responsive UI</li>
             <li><i data-lucide="check"></i> Database + custom API linkages</li>
@@ -2200,7 +2195,7 @@
             <li><i data-lucide="check"></i> 2 Revision rounds</li>
             <li><i data-lucide="check"></i> Phone &amp; email support</li>
           </ul>
-          <a href="#booking" class="btn btn-primary card-btn" onclick="selectPlan('Builder — ₹5,499')">Initiate Builder</a>
+          <a href="#booking" class="btn btn-primary card-btn" onclick="selectPlan('Builder — ₹5,499')">Choose Builder</a>
         </div>
 
         <!-- Pro Card -->
@@ -2208,19 +2203,19 @@
           <div class="card-icon-wrap pink">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
           </div>
-          <h3 class="card-title">Pro Contract</h3>
+          <h3 class="card-title">Pro</h3>
           <div class="card-price">₹6,499 <span>/ project</span></div>
-          <p class="card-desc">The ultimate bundle offering code, dashboard portals, and research papers.</p>
+          <p class="card-desc">Adds paper formatting, viva slides and one month of bug-fix support to Builder.</p>
           <ul class="card-features">
-            <li><i data-lucide="check"></i> Everything in Builder contract</li>
-            <li><i data-lucide="check"></i> Plagiarism-safe research paper</li>
+            <li><i data-lucide="check"></i> Everything in Builder</li>
+            <li><i data-lucide="check"></i> Research manuscript formatting</li>
             <li><i data-lucide="check"></i> IEEE, Springer, or ACM formats</li>
             <li><i data-lucide="check"></i> Admin dashboard portal</li>
             <li><i data-lucide="check"></i> Viva defense PowerPoint slides</li>
             <li><i data-lucide="check"></i> 1 Month bug fixes support</li>
             <li><i data-lucide="check"></i> Priority developers queue</li>
           </ul>
-          <a href="#booking" class="btn btn-outline card-btn" onclick="selectPlan('Pro — ₹6,499')">Initiate Pro</a>
+          <a href="#booking" class="btn btn-outline card-btn" onclick="selectPlan('Pro — ₹6,499')">Choose Pro</a>
         </div>
       </div>
     </div>
@@ -2305,7 +2300,7 @@
         </div>
         <h3>Because building projects is already stressful enough.</h3>
         <p>Let's make sure you hit your deadlines with clean code and zero stress.</p>
-        <a href="#booking" class="btn btn-primary">Book a Project</a>
+        <a href="#booking" class="btn btn-primary">Discuss my project</a>
       </div>
     </div>
   </section>
@@ -2314,120 +2309,44 @@
   <section id="booking">
     <div class="container">
       <div class="booking-container">
-        <h3 class="form-title">Initialize Project Protocols</h3>
-        <p class="form-subtitle">Fill in the fields below to start your submission briefing.</p>
+        <h3 class="form-title">Tell us about your project.</h3>
+        <p class="form-subtitle">Share your idea, even if you’re still deciding on a plan.</p>
         
-        <div id="booking-form">
+        <form id="booking-form">
           <div class="form-grid">
             <div class="form-group">
-              <label for="f-name">Full Name</label>
-              <input type="text" id="f-name" placeholder="Rahul Sharma" required/>
+              <label for="f-name">Your name</label>
+              <input id="f-name" autocomplete="name" placeholder="Rahul Sharma" maxlength="100" required>
             </div>
-            
             <div class="form-group">
-              <label for="f-phone">WhatsApp / Mobile Number</label>
-              <input type="tel" id="f-phone" placeholder="9876543210" required/>
+              <label for="f-contact">Email or Indian mobile number</label>
+              <input id="f-contact" placeholder="rahul@example.com or 9876543210" maxlength="254" required>
             </div>
-            
-            <div class="form-group">
-              <label for="f-email">Email Address</label>
-              <input type="email" id="f-email" placeholder="rahul@example.com" required/>
-            </div>
-            
-            <div class="form-group">
-              <label for="f-college">College / University</label>
-              <input type="text" id="f-college" placeholder="e.g. IIT Bombay"/>
-            </div>
-            
-            <div class="form-group">
-              <label for="f-branch">Branch</label>
-              <select id="f-branch">
-                <option value="">Select branch</option>
-                <option>Computer Science (CSE)</option>
-                <option>Information Technology (IT)</option>
-                <option>Electronics & Communication (ECE)</option>
-                <option>Electrical Engineering (EEE)</option>
-                <option>Mechanical Engineering (MECH)</option>
-                <option>Civil Engineering (CIVIL)</option>
-                <option>Other</option>
-              </select>
-            </div>
-            
-            <div class="form-group">
-              <label for="f-year">Academic Year</label>
-              <select id="f-year">
-                <option value="">Select year</option>
-                <option>3rd Year</option>
-                <option>4th Year</option>
-                <option>Post Graduate</option>
-                <option>Not a Student (Freelance)</option>
-              </select>
-            </div>
-            
             <div class="form-group form-full">
-              <label for="f-title">Project Title</label>
-              <input type="text" id="f-title" placeholder="e.g. Student Attendance Management System" required/>
+              <label for="f-brief">What would you like to build?</label>
+              <textarea id="f-brief" minlength="5" maxlength="10000" placeholder="For example, a campus attendance app with a dashboard for faculty." required></textarea>
             </div>
-            
-            <div class="form-group form-full">
-              <label for="f-desc">Project Description</label>
-              <textarea id="f-desc" placeholder="Briefly describe what you'd like us to build..."></textarea>
-            </div>
-            
-            <div class="form-group form-full">
-              <label>Type of Project</label>
-              <div class="radio-group" id="radio-type">
-                <label class="radio-option" onclick="selectRadio(this)">
-                  <input type="radio" name="type" value="Web App"/>
-                  Web App
-                </label>
-                <label class="radio-option" onclick="selectRadio(this)">
-                  <input type="radio" name="type" value="Mobile App"/>
-                  Mobile App
-                </label>
-                <label class="radio-option" onclick="selectRadio(this)">
-                  <input type="radio" name="type" value="Research Paper"/>
-                  Research Paper
-                </label>
-                <label class="radio-option" onclick="selectRadio(this)">
-                  <input type="radio" name="type" value="Other"/>
-                  Other
-                </label>
-              </div>
-            </div>
-            
             <div class="form-group">
-              <label for="f-plan">Preferred Plan</label>
+              <label for="f-deadline">Target deadline (optional)</label>
+              <input type="date" id="f-deadline">
+            </div>
+            <div class="form-group">
+              <label for="f-plan">Project plan (optional)</label>
               <select id="f-plan">
-                <option value="">Select a plan</option>
+                <option value="">Still deciding</option>
                 <option>Starter — ₹4,499</option>
                 <option>Builder — ₹5,499</option>
                 <option>Pro — ₹6,499</option>
-                <option>Not sure yet</option>
-              </select>
-            </div>
-            
-            <div class="form-group">
-              <label for="f-time">Preferred Contact Time</label>
-              <select id="f-time">
-                <option value="">Select time</option>
-                <option>Morning (9am – 12pm)</option>
-                <option>Afternoon (12pm – 4pm)</option>
-                <option>Evening (4pm – 8pm)</option>
-                <option>Night (8pm – 10pm)</option>
               </select>
             </div>
           </div>
-          
-          <!-- Honeypot -->
-          <div style="position:absolute;left:-9999px;top:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
-            <input type="text" id="honeypot" name="website" tabindex="-1" autocomplete="off" placeholder="Leave this empty"/>
-          </div>
-          
-          <button class="form-submit" onclick="submitForm()">Submit Request</button>
-        </div>
-        
-        <div class="success-msg" id="success-msg">
+          <div hidden><input id="honeypot" name="website" tabindex="-1" autocomplete="off"></div>
+          <p class="reply-note">The DevDock team will reply within 24 hours using the contact details you share. <a href="/privacy.html">Privacy policy</a></p>
+          <p id="form-error" role="alert"></p>
+          <button class="form-submit" type="submit">Send enquiry</button>
+        </form>
+
+        <div class="success-msg" id="success-msg" role="status" tabindex="-1">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
             <polyline points="22 4 12 14.01 9 11.01"></polyline>
@@ -2447,7 +2366,7 @@
           <img src="/images/devdock-logo.svg" alt="" width="56" height="56"/>
           <div class="footer-info">
             <h4>devdock</h4>
-            <p>Your academic & freelance development partners. We design, code, format and deploy so you succeed.</p>
+            <p>Project enquiries are handled by the DevDock team.<br><a href="mailto:charantejakarnii@gmail.com">charantejakarnii@gmail.com</a></p>
           </div>
         </div>
         
@@ -2459,7 +2378,7 @@
             <li><a href="#pricing">Pricing</a></li>
             <li><a href="#process">Process</a></li>
             <li><a href="#standards">Standards</a></li>
-            <li><a href="#booking">Build My Project</a></li>
+            <li><a href="#booking">Discuss my project</a></li>
           </ul>
         </div>
       </div>
@@ -2467,8 +2386,8 @@
       <div class="footer-bottom">
         <div>© 2026 DevDock. All rights reserved.</div>
         <div class="footer-bottom-links">
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms of Service</a>
         </div>
       </div>
     </div>
@@ -2477,7 +2396,7 @@
   <!-- GSAP scroll logic & form handler -->
   <script>
     // Lucide Icons initialization
-    lucide.createIcons();
+    window.lucide?.createIcons();
 
     // Fully Fluid Navigation & Layout scaling logic (Breakpoint-free)
     const mobileToggle = document.querySelector('.mobile-menu-toggle');
@@ -2529,45 +2448,12 @@
         }
       }
 
-      // 2. Mathematically scales the interactive node-graph widget based on container width
-      const container = document.querySelector('.node-graph-container');
-      if (container) {
-        const parent = container.parentElement;
-        const parentWidth = parent.getBoundingClientRect().width;
-        if (parentWidth < 480) {
-          const scale = parentWidth / 480;
-          container.style.transform = `scale(${scale})`;
-          container.style.transformOrigin = 'center center';
-          container.style.width = '480px'; // Lock internal coordinates
-          container.style.flexShrink = '0';
-          
-          // Vertically compress original layout block height to match scaled rendering bounds
-          const verticalDiff = 440 * (1 - scale);
-          container.style.marginTop = `-${verticalDiff / 2}px`;
-          container.style.marginBottom = `-${verticalDiff / 2}px`;
-        } else {
-          container.style.transform = '';
-          container.style.transformOrigin = '';
-          container.style.width = '';
-          container.style.flexShrink = '';
-          container.style.marginTop = '';
-          container.style.marginBottom = '';
-        }
-      }
     }
 
     window.addEventListener('resize', adjustFluidLayout);
     window.addEventListener('DOMContentLoaded', adjustFluidLayout);
     // Trigger on initial loads to ensure correct visual fit
     adjustFluidLayout();
-
-    // Radio select option
-    function selectRadio(el) {
-      document.querySelectorAll('.radio-option').forEach(o => o.classList.remove('active'));
-      el.classList.add('active');
-      const radio = el.querySelector('input[type="radio"]');
-      if (radio) radio.checked = true;
-    }
 
     // Set selected plan from pricing card triggers
     function selectPlan(planValue) {
@@ -2580,7 +2466,7 @@
     // Scroll reveal using IntersectionObserver & GSAP
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(e => {
-        if (e.isIntersecting) {
+        if (e.isIntersecting && window.gsap) {
           gsap.fromTo(e.target, 
             { opacity: 0, y: 30 },
             { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }
@@ -2594,6 +2480,7 @@
 
     // Entry GSAP timeline animations
     window.addEventListener('DOMContentLoaded', () => {
+      if (!window.gsap) return;
       const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
       tl.fromTo('nav', { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 })
         .fromTo('.hero-tag', { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5 }, '-=0.2')
@@ -2603,134 +2490,48 @@
         .fromTo('.node-graph-container', { scale: 0.95, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8 }, '-=0.4');
     });
 
-    // Disposable email domains blocklist
-    const BLOCKED_DOMAINS = [
-      'mailinator.com','tempmail.com','guerrillamail.com','10minutemail.com',
-      'throwaway.email','yopmail.com','fakeinbox.com','trashmail.com',
-      'dispostable.com','sharklasers.com','spamgourmet.com','maildrop.cc',
-      'getairmail.com','spamfree24.org','mailnull.com','spamhere.com',
-      'filzmail.com','spam4.me','binkmail.com','bob.email'
-    ];
-
-    const FAKE_NAMES = ['test','hello','asdf','qwerty','admin','user','abc','xyz','fake','dummy','null','none','na','n/a'];
-
-    const FAKE_EMAILS = [
-      'test@test.com','hello@gmail.com','test@gmail.com','admin@admin.com',
-      'fake@fake.com','user@user.com','abc@abc.com','example@example.com',
-      'test@yahoo.com','hello@yahoo.com','dummy@gmail.com','noone@gmail.com'
-    ];
-
-    function isValidEmail(email) {
-      const emailRegex = /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/;
-      if (!emailRegex.test(email)) return { valid: false, reason: 'Invalid email format.' };
-
-      const lower = email.toLowerCase();
-      if (FAKE_EMAILS.includes(lower)) return { valid: false, reason: 'Please enter a real email address.' };
-
-      const domain = lower.split('@')[1];
-      if (BLOCKED_DOMAINS.includes(domain)) return { valid: false, reason: 'Disposable email addresses are not allowed.' };
-
-      const local = lower.split('@')[0];
-      if (local.length < 3) return { valid: false, reason: 'Please enter a valid email address.' };
-
-      return { valid: true };
-    }
-
-    function isValidName(name) {
-      if (name.length < 3) return { valid: false, reason: 'Name must be at least 3 characters.' };
-      if (FAKE_NAMES.includes(name.toLowerCase().trim())) return { valid: false, reason: 'Please enter your real name.' };
-      if (/^[^a-zA-Z]+$/.test(name)) return { valid: false, reason: 'Name must contain letters.' };
-      return { valid: true };
-    }
-
-    function isValidPhone(phone) {
-      const digits = phone.replace(/[\s\-\+]/g, '');
-      if (!/^\d+$/.test(digits)) return { valid: false, reason: 'Phone number must contain only digits.' };
-      if (digits.length === 10) return { valid: true };
-      if (digits.length === 12 && digits.startsWith('91')) return { valid: true };
-      return { valid: false, reason: 'Please enter a valid 10-digit mobile number.' };
-    }
-
-    async function submitForm() {
-      const btn = document.querySelector('.form-submit');
-      if (btn.disabled) return;
-      const name    = document.getElementById('f-name').value.trim();
-      const phone   = document.getElementById('f-phone').value.trim();
-      const email   = document.getElementById('f-email').value.trim();
-      const title   = document.getElementById('f-title').value.trim();
-
-      const honeypot = document.getElementById('honeypot').value;
-      if (honeypot) {
-        document.getElementById('booking-form').style.display = 'none';
-        document.getElementById('success-msg').style.display = 'block';
-        return;
-      }
-
-      if (!name || !phone || !email || !title) {
-        alert('Please fill in your Name, mobile number, Email, and Project Title.');
-        return;
-      }
-
-      const nameCheck = isValidName(name);
-      if (!nameCheck.valid) { alert(nameCheck.reason); return; }
-
-      const emailCheck = isValidEmail(email);
-      if (!emailCheck.valid) { alert(emailCheck.reason); return; }
-
-      const phoneCheck = isValidPhone(phone);
-      if (!phoneCheck.valid) { alert(phoneCheck.reason); return; }
-
-      if (title.length < 5) {
-        alert('Please enter a proper project title (at least 5 characters).');
-        return;
-      }
-
+    const enquiryForm = document.getElementById('booking-form');
+    enquiryForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const button = enquiryForm.querySelector('button[type="submit"]');
+      if (button.disabled) return;
+      const read = id => document.getElementById(id).value.trim();
+      const contact = read('f-contact');
       const payload = {
-        honeypot,
-        name,
-        email,
-        phone,
-        college:     document.getElementById('f-college').value,
-        branch:      document.getElementById('f-branch').value,
-        year:        document.getElementById('f-year').value,
-        title,
-        description: document.getElementById('f-desc').value,
-        projectType: document.querySelector('input[name="type"]:checked')?.value || 'Not specified',
-        plan:        document.getElementById('f-plan').value,
-        contactTime: document.getElementById('f-time').value,
+        name: read('f-name'),
+        email: contact.includes('@') ? contact : '',
+        phone: contact.includes('@') ? '' : contact,
+        brief: read('f-brief'),
+        deadline: read('f-deadline'),
+        plan: read('f-plan'),
+        honeypot: read('honeypot')
       };
-
-      btn.textContent = 'Sending...';
-      btn.disabled = true;
-      btn.style.opacity = '0.7';
-
+      const error = document.getElementById('form-error');
+      error.textContent = '';
+      button.disabled = true;
+      button.textContent = 'Sending…';
       try {
-        const res = await fetch('/api/contact', {
+        const response = await fetch('/api/contact', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
-
-        const data = await res.json();
-
-        if (res.ok && data.success) {
-          document.getElementById('booking-form').style.display = 'none';
-          document.getElementById('success-msg').style.display = 'block';
-          gsap.fromTo('#success-msg', { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(1.5)' });
-        } else {
-          alert(data.error || 'Your request could not be sent. Please try again.');
-          btn.textContent = 'Submit Request';
-          btn.disabled = false;
-          btn.style.opacity = '1';
+        const result = await response.json();
+        if (!response.ok || !result.success) {
+          error.textContent = result.error || 'Your enquiry could not be sent. Please try again.';
+          return;
         }
-
-      } catch (err) {
-        alert('Network error. Please check your connection and try again.');
-        btn.textContent = 'Submit Request';
-        btn.disabled = false;
-        btn.style.opacity = '1';
+        enquiryForm.hidden = true;
+        const confirmation = document.getElementById('success-msg');
+        confirmation.style.display = 'block';
+        confirmation.focus();
+      } catch {
+        error.textContent = 'Could not reach DevDock. Please check your connection and try again.';
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Send enquiry';
       }
-    }
+    });
 
     // Infinite Continuous Marquee Carousel with Fisheye Scroll
     const track = document.querySelector('.carousel-track');
