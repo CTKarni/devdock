@@ -58,7 +58,8 @@ test('preserves customer input as plain text and removes newlines from subject',
   const fetchMock = setup(t);
   await submit({ ...enquiry, title: 'Student\r\nPortal', description: '<script>alert(1)</script>' });
   const email = JSON.parse(fetchMock.mock.calls[0].arguments[1].body);
-  assert.equal(email.html, undefined);
+  assert.ok(email.html.includes('&lt;script&gt;alert(1)&lt;/script&gt;'));
+  assert.ok(!email.html.includes('<script>'));
   assert.ok(email.text.includes('<script>alert(1)</script>'));
   assert.equal(email.subject, 'New DevDock enquiry: Student Portal');
 });
@@ -135,6 +136,9 @@ test('short enquiry supports either contact method and includes the deadline', a
     const options = provider.mock.calls.at(-1).arguments[1];
     const message = JSON.parse(options.body);
     assert.equal(message.reply_to, contact.email);
+    assert.equal(message.html.includes('href="tel:+919876543210"'), Boolean(contact.phone));
+    assert.equal(message.html.includes('href="mailto:rahul@example.com"'), Boolean(contact.email));
+    assert.ok(message.html.includes(brief.deadline));
     assert.ok(message.text.includes(brief.deadline));
     assert.ok(message.text.includes(brief.brief));
     assert.ok(message.text.includes(contact.phone || contact.email));

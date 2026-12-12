@@ -46,6 +46,50 @@ function isValidName(name) {
   return true;
 }
 
+function escapeHtml(value) {
+  const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  return value.replace(/[&<>"']/g, character => entities[character]);
+}
+
+function enquiryHtml(fields) {
+  const { name, email, phone, title, brief, description, plan, deadline } = fields;
+  const details = [
+    ['Preferred plan', plan || 'Still deciding'], ['Target deadline', deadline || 'Not specified'],
+    ['Email', email], ['Mobile', phone], ['College', fields.college], ['Branch', fields.branch],
+    ['Academic year', fields.year], ['Project type', fields.projectType], ['Contact time', fields.contactTime]
+  ];
+  const rows = details.filter(([, value]) => value).map(([label, value]) =>
+    `<tr><th align="left" scope="row" style="padding:8px 12px 8px 0;color:#475569;font-weight:normal">${label}</th>
+     <td style="padding:8px 0">${escapeHtml(value)}</td></tr>`
+  ).join('');
+  const actions = [];
+  if (email) {
+    const address = encodeURIComponent(email).replace('%40', '@');
+    actions.push(['Reply by email', `mailto:${address}`]);
+  }
+  if (phone) {
+    const digits = phone.replace(/\D/g, '');
+    actions.push(['Call enquirer', `tel:+${digits.length === 10 ? '91' : ''}${digits}`]);
+  }
+  const buttons = actions.map(([label, href]) =>
+    `<a href="${href}" style="display:inline-block;margin:4px 8px 4px 0;padding:11px 18px;background:#165bd6;color:#ffffff;border-radius:7px;text-decoration:none;font-weight:bold">${label}</a>`
+  ).join('');
+  const project = [title, brief, description].filter(Boolean).map(value =>
+    `<p style="margin:8px 0 14px">${escapeHtml(value).replace(/\r\n|\r|\n/g, '<br>')}</p>`
+  ).join('');
+  return `<!doctype html><html lang="en"><body style="margin:0;padding:16px;background:#f1f5f9;color:#172237;font:16px/1.5 Arial,sans-serif">
+    <div style="max-width:580px;margin:auto;border:1px solid #dbe3ee;border-radius:12px;background:#ffffff;overflow-wrap:anywhere">
+      <div style="padding:18px 24px;background:#163466;color:#ffffff;font-size:20px;font-weight:bold">DevDock</div>
+      <div style="padding:24px">
+        <h1 style="margin:0;font-size:24px">New project enquiry</h1>
+        <p style="margin:4px 0 22px">From ${escapeHtml(name)}</p>
+        <h2 style="font-size:16px;margin:0">Project brief</h2>${project}
+        <table cellspacing="0" cellpadding="0" style="width:100%;font-size:15px;border-top:1px solid #dbe3ee">${rows}</table>
+        <div style="margin-top:18px">${buttons}</div>
+      </div>
+    </div></body></html>`;
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -122,6 +166,7 @@ ${description || 'No description provided'}`}`;
         to: [to],
         ...(email && { reply_to: email.toLowerCase() }),
         subject: `New DevDock enquiry: ${(title || brief).replace(/[\r\n]+/g, ' ').slice(0, 150)}`,
+        html: enquiryHtml(values),
         text
       }),
       signal: AbortSignal.timeout(10000)
