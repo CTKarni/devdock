@@ -1804,6 +1804,47 @@
     .reply-note { margin: 18px 0 12px; font-size: 14px; }
     .reply-note a, .footer-info a { text-decoration: underline; }
     #form-error { color: #a32323; }
+
+    .chat-option {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .chat-option h4 { font-size: 20px; }
+    .chat-option p { margin: 8px auto 16px; color: var(--text-dim); font-size: 15px; }
+    .whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 18px;
+      background: #087752;
+      color: white;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .whatsapp-float {
+      position: fixed;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      z-index: 900;
+      width: 54px;
+      height: 54px;
+      padding: 0;
+      border-radius: 50%;
+      background: #10975c;
+      box-shadow: 0 5px 18px #064e3b38;
+    }
+    .whatsapp:hover { background: #065f46; }
+    .whatsapp:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    @media (max-width: 768px) {
+      .whatsapp-float { width: 48px; height: 48px; right: 10px; }
+      body:has(#booking-form :focus) .whatsapp-float { visibility: hidden; }
+      footer { padding-bottom: 80px; }
+    }
   </style>
 </head>
 <body>
@@ -2346,6 +2387,15 @@
           <button class="form-submit" type="submit">Send enquiry</button>
         </form>
 
+        <div class="chat-option">
+          <h4>Still figuring out your project?</h4>
+          <p>Chat with us about ideas. You can start without a project title or brief.</p>
+          <a class="whatsapp" href="https://wa.me/918309870336?text=Hi%20DevDock%21%20I%27m%20looking%20for%20help%20with%20my%20project%2C%20but%20I%20haven%27t%20decided%20on%20an%20idea%20yet.%20Can%20you%20guide%20me%3F" target="_blank" rel="noopener noreferrer">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#whatsapp-mark"/></svg>
+            Start via WhatsApp
+          </a>
+        </div>
+
         <div class="success-msg" id="success-msg" role="status" tabindex="-1">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
@@ -2357,6 +2407,13 @@
       </div>
     </div>
   </section>
+
+  <a class="whatsapp whatsapp-float" href="https://wa.me/918309870336?text=Hi%20DevDock%21%20I%27m%20looking%20for%20help%20with%20my%20project%2C%20but%20I%20haven%27t%20decided%20on%20an%20idea%20yet.%20Can%20you%20guide%20me%3F" target="_blank" rel="noopener noreferrer"
+     aria-label="Start a WhatsApp chat with DevDock" title="Start via WhatsApp">
+    <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
+      <path id="whatsapp-mark" fill="currentColor" fill-rule="evenodd" d="M12 1a11 11 0 0 0-9.6 16.37L1 23l5.78-1.42A11 11 0 1 0 12 1Zm0 2a9 9 0 1 1-4.58 16.75l-.36-.21-3.31.81.82-3.28-.22-.37A9 9 0 0 1 12 3ZM8.1 6.9c-.5 0-1.6 1.1-1.6 2.55 0 2.1 2.6 5.45 5.5 6.9 2.8 1.4 4.2.8 4.95-.05.37-.42.63-1.53.4-1.8l-2.78-1.34c-.34-.14-.53-.08-.74.2l-1.01 1.23c-1.65-.68-3-1.92-3.75-3.37l.96-1.19c.15-.21.17-.4.07-.67L9.13 7.1c-.13-.28-.62-.2-1.03-.2Z"/>
+    </svg>
+  </a>
 
   <!-- FOOTER -->
   <footer>
