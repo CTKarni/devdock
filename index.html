@@ -1399,7 +1399,7 @@
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(clamp(280px, 45%, 100%), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
       gap: clamp(16px, 2.5vw, 24px);
       margin-bottom: clamp(24px, 3vw, 32px);
     }
@@ -1411,6 +1411,7 @@
     .form-group {
       display: flex;
       flex-direction: column;
+      min-width: 0;
       gap: 8px;
     }
 
@@ -1435,6 +1436,16 @@
       outline: none;
       transition: var(--transition-smooth);
       width: 100%;
+    }
+
+    /* Let the flex column size the native date control, including its padding. */
+    .form-group input[type="date"] {
+      width: auto;
+      min-width: 0;
+      max-width: 100%;
+      min-height: 48px;
+      -webkit-appearance: none;
+      appearance: none;
     }
 
     .form-group select {
